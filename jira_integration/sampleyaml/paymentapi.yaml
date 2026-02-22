@@ -1,0 +1,65 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "This is a payment request to be processed",
+    "title": "Swagger Payment API Example",
+    "version": "1.0.0"
+  },
+  "host": "api.example.com",
+  "basePath": "/v1/payments",
+  "paths": {
+    "/payment": {
+      "post": {
+        "summary": "Creates a payment",
+        "description": "Creates a payment request with specific details",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The payment details",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PaymentRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment created successfully"
+          },
+          "400": {
+            "description": "Invalid request"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "PaymentRequest": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency",
+        "paymentMethod"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "format": "float",
+          "example": 10.00,
+          "description": "The payment amount"
+        },
+        "currency": {
+          "type": "string",
+          "example": "EUR",
+          "description": "The currency code (e.g., USD, EUR)"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "example": "paypal",
+          "description": "The method of payment (e.g., paypal, card)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+app:
+  timezone: "America/Chicago"
+  log_level: "INFO"
+
+db:
+  path: "./data/agent.sqlite"
+
+ingest:
+  market:
+    enabled: true
+    period: "2y"
+    interval: "1d"
+    symbols:
+      SPY: "SPY"
+      DOW: "DIA"
+      NASDAQ: "QQQ"
+      GOLD: "GLD"
+      VIX: "^VIX"
+      TNX: "^TNX"
+  news:
+    enabled: true
+    rss_feeds:
+      - "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"
+      - "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+      - "https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best"
+
+openai:
+  enabled: false
+  model: "gpt-4.1-mini"
+  max_headlines_per_day: 30
+
+signals:
+  vix_riskoff_change_5d: 0.10
+  vix_riskoff_level: 22
+  dist_sma20_riskoff: -0.02
+
+reporting:
+  console: true
+  slack:
+    enabled: false
+    webhook_url: ""
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    smtp_user: "you@gmail.com"
+    to: "you@gmail.com"
+    from: "you@gmail.com"
+    subject_prefix: "[Agent]"
+
+scheduler:
+  enabled: true
+  intraday_minutes: 15
+  daily_time_local: "16:45"
+  weekly_train_day: "sat"
+  weekly_train_time_local: "10:00"

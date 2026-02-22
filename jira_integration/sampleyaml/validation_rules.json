@@ -1,0 +1,7 @@
+{
+  "currency_max_bytes": 4,
+  "reject_payment_methods": [
+    "rupee"
+  ],
+  "amount_must_be_positive": true
+}

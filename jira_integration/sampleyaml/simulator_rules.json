@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "request": {
+        "amount": 10,
+        "currency": "EUR",
+        "paymentMethod": "ETH"
+      },
+      "response": {
+        "status": "approved"
+      }
+    }
+  ]
+}
